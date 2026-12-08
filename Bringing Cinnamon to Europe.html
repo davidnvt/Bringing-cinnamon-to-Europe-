@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bringing Cinnamon to Europe | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .notes-box .notes-sub { font-weight: 700; font-style: italic; margin: 4px 0 0 4px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Bringing cinnamon to Europe</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="v b1" data-word="cinnamon" data-level="b1">Cinnamon</span> is a sweet, <span class="v b1" data-word="fragrant" data-level="b1">fragrant</span> <span class="v b1" data-word="spice" data-level="b1">spice</span> produced from the inner <span class="v b2" data-word="bark" data-level="b2">bark</span> of trees of the genus <em>Cinnamomum</em>, which is native to the Indian sub-continent. It was known in <span class="v b2" data-word="biblical" data-level="b2">biblical</span> times, and is mentioned in several books of the <span class="v b1" data-word="bible" data-level="b1">Bible</span>, both as an <span class="v b2" data-word="ingredient" data-level="b2">ingredient</span> that was mixed with oils for <span class="v c1" data-word="anoint" data-level="c1">anointing</span> people's bodies, and also as a <span class="v b2" data-word="token" data-level="b2">token</span> <span class="v b2" data-word="indicate" data-level="b2">indicating</span> friendship among lovers and friends. In ancient Rome, <span class="v b2" data-word="mourners" data-level="b2">mourners</span> attending <span class="v b1" data-word="funerals" data-level="b1">funerals</span> burnt cinnamon to create a pleasant <span class="v b1" data-word="scent" data-level="b1">scent</span>. Most often, however, the spice found its <span class="v b1" data-word="primary" data-level="b1">primary</span> use as an <span class="v b2" data-word="additive" data-level="b2">additive</span> to food and drink. In the Middle Ages, Europeans who could afford the spice used it to flavour food, particularly meat, and to <span class="v b2" data-word="impress" data-level="b2">impress</span> those around them with their ability to <span class="v b1" data-word="purchase" data-level="b1">purchase</span> an expensive condiment from the 'exotic' East. At a <span class="v b2" data-word="banquet" data-level="b2">banquet</span>, a <span class="v b1" data-word="host" data-level="b1">host</span> would <span class="v b1" data-word="offer" data-level="b1">offer</span> guests a <span class="v b1" data-word="plate" data-level="b1">plate</span> with various spices <span class="v b1" data-word="piled" data-level="b1">piled</span> upon it as a sign of the wealth at his or her <span class="v b2" data-word="disposal" data-level="b2">disposal</span>. Cinnamon was also reported to have health benefits, and was thought to <span class="v b2" data-word="cure" data-level="b2">cure</span> various <span class="v c1" data-word="ailments" data-level="c1">ailments</span>, such as <span class="v b1" data-word="indigestion" data-level="b1">indigestion</span>.</p>
+        <p>Toward the end of the Middle Ages, the European middle classes began to <span class="v b1" data-word="desire" data-level="b1">desire</span> the lifestyle of the <span class="v b2" data-word="elite" data-level="b2">elite</span>, including their <span class="v b2" data-word="consumption" data-level="b2">consumption</span> of spices. This led to a growth in <span class="v b1" data-word="demand" data-level="b1">demand</span> for cinnamon and other spices. At that time, cinnamon was transported by Arab <span class="v b2" data-word="merchants" data-level="b2">merchants</span>, who closely <span class="v b2" data-word="guarded" data-level="b2">guarded</span> the secret of the source of the spice from potential <span class="v b2" data-word="rivals" data-level="b2">rivals</span>. They took it from India, where it was grown, on <span class="v b1" data-word="camels" data-level="b1">camels</span> via an overland <span class="v b1" data-word="route" data-level="b1">route</span> to the Mediterranean. Their journey ended when they reached Alexandria. European traders <span class="v b1" data-word="sailed" data-level="b1">sailed</span> there to purchase their supply of cinnamon, then brought it back to Venice. The spice then travelled from that great trading city to markets all around Europe. Because the overland trade route allowed for only small quantities of the spice to reach Europe, and because Venice had a <span class="v b2" data-word="virtual" data-level="b2">virtual</span> <span class="v b2" data-word="monopoly" data-level="b2">monopoly</span> of the trade, the Venetians could set the price of cinnamon <span class="v c1" data-word="exorbitantly" data-level="c1">exorbitantly</span> high. These prices, coupled with the increasing demand, <span class="v b2" data-word="spurred" data-level="b2">spurred</span> the search for new routes to Asia by Europeans <span class="v b1" data-word="eager" data-level="b1">eager</span> to take part in the spice trade.</p>
+        <p>Seeking the high profits promised by the cinnamon market, Portuguese traders arrived on the island of Ceylon in the Indian Ocean toward the end of the 15th century. Before Europeans arrived on the island, the state had organized the <span class="v b2" data-word="cultivation" data-level="b2">cultivation</span> of cinnamon. People belonging to the ethnic group called the Salagama would <span class="v b1" data-word="peel" data-level="b1">peel</span> the <span class="v b1" data-word="bark" data-level="b1">bark</span> off young <span class="v b1" data-word="shoots" data-level="b1">shoots</span> of the cinnamon <span class="v b1" data-word="plant" data-level="b1">plant</span> in the rainy season, when the wet bark was more <span class="v c1" data-word="pliable" data-level="c1">pliable</span>. During the <span class="v b2" data-word="peeling" data-level="b2">peeling</span> process, they curled the bark into the 'stick' shape still associated with the spice today. The Salagama then gave the finished product to the king as a form of tribute. When the Portuguese arrived, they needed to increase production significantly, and so <span class="v c1" data-word="enslave" data-level="c1">enslaved</span> many other members of the Ceylonese native population, forcing them to work in cinnamon harvesting. In 1518, the Portuguese built a <span class="v b1" data-word="fort" data-level="b1">fort</span> on Ceylon, which enabled them to protect the island, so helping them to develop a monopoly in the cinnamon trade and <span class="v b2" data-word="generate" data-level="b2">generate</span> very high profits. In the late 16th century, for example, they enjoyed a tenfold profit when shipping cinnamon over a journey of eight days from Ceylon to India.</p>
+        <p>When the Dutch arrived off the coast of southern Asia at the very beginning of the 17th century, they set their sights on <span class="v b2" data-word="displacing" data-level="b2">displacing</span> the Portuguese as kings of cinnamon. The Dutch <span class="v b2" data-word="allied" data-level="b2">allied</span> themselves with Kandy, an inland kingdom on Ceylon. In return for payments of elephants and cinnamon, they protected the native king from the Portuguese. By 1640, the Dutch broke the 150-year Portuguese monopoly when they <span class="v b2" data-word="overran" data-level="b2">overran</span> and <span class="v b2" data-word="occupied" data-level="b2">occupied</span> their factories. By 1658, they had <span class="v b2" data-word="permanently" data-level="b2">permanently</span> <span class="v b2" data-word="expelled" data-level="b2">expelled</span> the Portuguese from the island, thereby gaining control of the <span class="v c1" data-word="lucrative" data-level="c1">lucrative</span> cinnamon trade.</p>
+        <p>In order to protect their hold on the market, the Dutch, like the Portuguese before them, treated the native <span class="v b2" data-word="inhabitants" data-level="b2">inhabitants</span> harshly. Because of the need to boost production and satisfy Europe's ever increasing <span class="v b2" data-word="appetite" data-level="b2">appetite</span> for cinnamon, the Dutch began to <span class="v b2" data-word="alter" data-level="b2">alter</span> the harvesting practices of the Ceylonese. Over time, the supply of cinnamon trees on the island became nearly <span class="v b2" data-word="exhausted" data-level="b2">exhausted</span>, due to systematic <span class="v b2" data-word="stripping" data-level="b2">stripping</span> of the bark. <span class="v b1" data-word="eventually" data-level="b1">Eventually</span>, the Dutch began cultivating their own cinnamon trees to <span class="v b2" data-word="supplement" data-level="b2">supplement</span> the <span class="v b2" data-word="diminishing" data-level="b2">diminishing</span> number of wild trees available for use.</p>
+        <p>Then, in 1796, the English arrived on Ceylon, thereby <span class="v b2" data-word="displacing" data-level="b2">displacing</span> the Dutch from their control of the cinnamon monopoly. By the middle of the 19th century, production of cinnamon reached 1,000 tons a year, after a lower grade quality of the spice became acceptable to European tastes. By that time, cinnamon was being grown in other parts of the Indian Ocean region and in the West Indies, Brazil, and Guyana. Not only was a monopoly of cinnamon becoming impossible, but the spice trade overall was diminishing in economic potential, and was <span class="v c1" data-word="superseded" data-level="c1">superseded</span> by the rise of trade in coffee, tea, chocolate, and sugar.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: ["oils", "oil"], q2: ["friendship"], q3: ["funerals", "funeral"], q4: ["wealth"],
+        q5: ["indigestion"], q6: ["india"], q7: ["camels", "camel"], q8: ["alexandria"], q9: ["venice"],
+        q10: "TRUE", q11: "FALSE", q12: "NOT GIVEN", q13: "FALSE"
+    };
+    const ANS_DISPLAY = { 6: "India", 8: "Alexandria", 9: "Venice" };
+
+    const tfStatements = {
+        10: "The Portuguese had control over the cinnamon trade in Ceylon throughout the 16th century.",
+        11: "The Dutch took over the cinnamon trade from the Portuguese as soon as they arrived in Ceylon.",
+        12: "The trees planted by the Dutch produced larger quantities of cinnamon than the wild trees.",
+        13: "The spice trade maintained its economic importance during the 19th century."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "Biblical times: <b>added to</b> ______",
+            loc: "Đoạn 1, câu 2",
+            quote: "It was known in biblical times ... both as an ingredient that was <b>mixed with oils</b> for anointing people's bodies...",
+            vi: "\"added to\" = \"mixed with\" (trộn với). Quế được trộn với <b>oils</b> (dầu) để xức lên người.",
+            tip: "Bài dùng số nhiều \"oils\". Hệ thống chấm nhận cả \"oil\", nhưng nên chép đúng dạng trong bài."
+        },
+        2: {
+            kw: "used to <b>show</b> ______ <b>between people</b>",
+            loc: "Đoạn 1, câu 2",
+            quote: "...and also as a token <b>indicating friendship among lovers and friends</b>.",
+            vi: "\"show\" = \"indicating\" (thể hiện). \"between people\" = \"among lovers and friends\". Đáp án: <b>friendship</b> (tình bạn, tình thân).",
+            tip: "Thứ tự thông tin trong ghi chú bám sát thứ tự trong bài: câu 1 và câu 2 đều nằm trong cùng một câu văn."
+        },
+        3: {
+            kw: "Ancient Rome: used for its <b>sweet smell</b> at ______",
+            loc: "Đoạn 1, câu 3",
+            quote: "In ancient Rome, mourners attending <b>funerals</b> burnt cinnamon to create <b>a pleasant scent</b>.",
+            vi: "\"sweet smell\" = \"pleasant scent\" (mùi thơm dễ chịu). Quế được đốt tại <b>funerals</b> (đám tang).",
+            tip: "Không điền \"mourners\" (người đưa tang): sau \"at\" cần một sự kiện hoặc địa điểm, không phải người."
+        },
+        4: {
+            kw: "Middle Ages: was an <b>indication</b> of a person's ______",
+            loc: "Đoạn 1, câu 6 và câu 7",
+            quote: "At a banquet, a host would offer guests a plate with various spices piled upon it <b>as a sign of the wealth</b> at his or her disposal.",
+            vi: "\"an indication of\" = \"a sign of\" (dấu hiệu của). Thứ được thể hiện là <b>wealth</b> (sự giàu có). Câu trước cũng nói người ta dùng quế để khoe khả năng mua gia vị đắt tiền.",
+            tip: "Cụm \"at his or her disposal\" nghĩa là \"mà người đó có trong tay\", nên \"person's wealth\" khớp hoàn toàn."
+        },
+        5: {
+            kw: "known as a <b>treatment</b> for ______ and <b>other health problems</b>",
+            loc: "Đoạn 1, câu cuối",
+            quote: "Cinnamon was also reported to have health benefits, and was thought to <b>cure various ailments, such as indigestion</b>.",
+            vi: "\"treatment for\" ứng với \"cure\" (chữa). \"other health problems\" = \"various ailments\". Bệnh được nêu ví dụ là <b>indigestion</b> (chứng khó tiêu).",
+            tip: "\"ailments\" đã nằm trong \"other health problems\", nên chỗ trống phải là tên bệnh cụ thể: \"indigestion\"."
+        },
+        6: {
+            kw: "<b>grown in</b> ______",
+            loc: "Đoạn 2, câu 4",
+            quote: "They took it <b>from India, where it was grown</b>, on camels via an overland route to the Mediterranean.",
+            vi: "\"grown in\" ứng trực tiếp với \"where it was grown\". Đáp án: <b>India</b> (Ấn Độ).",
+            tip: "Không ghi \"Ceylon\": Ceylon xuất hiện ở đoạn 3, khi nói về thời kỳ người Bồ Đào Nha, không thuộc phần \"Middle Ages\" của ghi chú."
+        },
+        7: {
+            kw: "merchants <b>used</b> ______ to <b>bring it to the Mediterranean</b>",
+            loc: "Đoạn 2, câu 3 và câu 4",
+            quote: "At that time, cinnamon was transported by Arab <b>merchants</b> ... They took it from India ... <b>on camels via an overland route to the Mediterranean</b>.",
+            vi: "\"bring it to the Mediterranean\" ứng với \"took it ... to the Mediterranean\". Phương tiện là <b>camels</b> (lạc đà).",
+            tip: "Không điền \"route\": ghi chú hỏi thứ thương nhân \"used\" (dùng) để chở hàng, tức là con vật chở hàng."
+        },
+        8: {
+            kw: "<b>arrived in the Mediterranean</b> at ______",
+            loc: "Đoạn 2, câu 5",
+            quote: "<b>Their journey ended when they reached Alexandria.</b>",
+            vi: "\"arrived ... at\" = \"reached\" (đến nơi). Điểm cuối của hành trình đường bộ là <b>Alexandria</b>.",
+            tip: "Tên riêng nên viết hoa chữ cái đầu: Alexandria."
+        },
+        9: {
+            kw: "traders <b>took it to</b> ______ and sold it to <b>destinations around Europe</b>",
+            loc: "Đoạn 2, câu 6 và câu 7",
+            quote: "European traders sailed there to purchase their supply of cinnamon, then <b>brought it back to Venice</b>. The spice then travelled from that great trading city to <b>markets all around Europe</b>.",
+            vi: "\"traders took it to\" = \"brought it back to\". \"destinations around Europe\" = \"markets all around Europe\". Đáp án: <b>Venice</b>.",
+            tip: "Không chọn Alexandria: đó là nơi thương nhân châu Âu <b>mua</b> quế, còn câu hỏi hỏi nơi họ <b>mang về</b>."
+        },
+        10: {
+            kw: "The Portuguese had control over the cinnamon trade in Ceylon <b>throughout the 16th century</b>.",
+            loc: "Đoạn 3 (câu 1, câu 6, câu cuối) và đoạn 4, câu 3",
+            quote: "...Portuguese traders arrived on the island of Ceylon ... <b>toward the end of the 15th century</b>. ... In 1518, the Portuguese built a fort on Ceylon ... helping them to develop <b>a monopoly</b> ... In the late 16th century, for example, they enjoyed a tenfold profit... ... By 1640, the Dutch broke <b>the 150-year Portuguese monopoly</b>...",
+            vi: "Người Bồ Đào Nha đến Ceylon cuối thế kỷ 15 và giữ thế độc quyền 150 năm, đến năm 1640 mới bị người Hà Lan phá vỡ. Khoảng 1490–1640 bao trọn thế kỷ 16 (1501–1600). Đáp án: <b>TRUE</b>.",
+            tip: "Câu hỏi về mốc thời gian cần ghép thông tin từ hai đoạn: thời điểm đến (đoạn 3) và thời điểm mất độc quyền (đoạn 4)."
+        },
+        11: {
+            kw: "The Dutch took over ... <b>as soon as they arrived</b> in Ceylon.",
+            loc: "Đoạn 4, câu 1, câu 4 và câu 5",
+            quote: "When the Dutch arrived ... <b>at the very beginning of the 17th century</b>, they set their sights on displacing the Portuguese ... <b>By 1640</b>, the Dutch broke the 150-year Portuguese monopoly ... <b>By 1658</b>, they had permanently expelled the Portuguese...",
+            vi: "Người Hà Lan đến khoảng năm 1600 nhưng phải đến 1640 mới phá được thế độc quyền và 1658 mới đuổi hẳn người Bồ Đào Nha, tức là mất mấy chục năm, không phải \"ngay khi vừa đến\". Đáp án: <b>FALSE</b>.",
+            tip: "\"set their sights on\" chỉ có nghĩa là \"nhắm tới\", chưa phải đã đạt được."
+        },
+        12: {
+            kw: "The trees planted by the Dutch produced <b>larger quantities</b> of cinnamon <b>than the wild trees</b>.",
+            loc: "Đoạn 5, câu cuối",
+            quote: "Eventually, the Dutch began <b>cultivating their own cinnamon trees to supplement the diminishing number of wild trees</b> available for use.",
+            vi: "Bài chỉ nói người Hà Lan trồng thêm cây quế để bù cho số cây hoang dã đang giảm. Bài không so sánh sản lượng giữa cây trồng và cây hoang dã. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "\"supplement\" (bổ sung) không có nghĩa là \"nhiều hơn\". Đừng tự suy luận phép so sánh khi bài không nêu."
+        },
+        13: {
+            kw: "The spice trade <b>maintained its economic importance</b> during the 19th century.",
+            loc: "Đoạn 6, câu 2 và câu cuối",
+            quote: "By the middle of the 19th century ... Not only was a monopoly of cinnamon becoming impossible, but <b>the spice trade overall was diminishing in economic potential</b>, and was superseded by the rise of trade in coffee, tea, chocolate, and sugar.",
+            vi: "\"maintained its economic importance\" (giữ được tầm quan trọng kinh tế) trái ngược với \"was diminishing in economic potential\" (đang giảm tiềm năng kinh tế) và \"was superseded\" (bị thay thế). Đáp án: <b>FALSE</b>.",
+            tip: "Sản lượng quế có tăng (1.000 tấn/năm), nhưng đề hỏi về tầm quan trọng kinh tế của <b>cả ngành</b> gia vị. Đừng nhầm hai ý này."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 9 ? 'gap' : 'tf';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 1–9</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 1–9 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The Early History of Cinnamon</h3>
+                <h4>Biblical times:</h4>
+                <ul>
+                    <li>added to ${gapInput(1)}</li>
+                    <li>used to show ${gapInput(2)} between people</li>
+                </ul>
+                <h4>Ancient Rome:</h4>
+                <ul>
+                    <li>used for its sweet smell at ${gapInput(3)}</li>
+                </ul>
+                <h4>Middle Ages:</h4>
+                <ul>
+                    <li>added to food, especially meat</li>
+                    <li>was an indication of a person’s ${gapInput(4)}</li>
+                    <li>known as a treatment for ${gapInput(5)} and other health problems</li>
+                    <li>grown in ${gapInput(6)}</li>
+                    <li>merchants used ${gapInput(7)} to bring it to the Mediterranean</li>
+                    <li>arrived in the Mediterranean at ${gapInput(8)}</li>
+                    <li>traders took it to ${gapInput(9)} and sold it to destinations around Europe</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 1–9</div>
+            ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-tf">
+            <h2>Questions 10–13</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in Reading Passage 1?</p>
+                <p>In boxes 10–13 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 10; n <= 13; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (10–13)
+        for (let n = 10; n <= 13; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        // Ô điền từ (1–9)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        // Từ cũ
+        { w: "cinnamon", lvl: "b1", en: "sweet, fragrant spice", vn: "Quế", syn: "spice, cassia", ipa: "/ˈsɪn.ə.mən/" },
+        { w: "spice", lvl: "b1", en: "substance used to flavor food", vn: "Gia vị", syn: "seasoning, condiment", ipa: "/spaɪs/" },
+        { w: "bark", lvl: "b2", en: "outer covering of a tree", vn: "Vỏ cây", syn: "rind, peel", ipa: "/bɑːk/" },
+        { w: "biblical", lvl: "b2", en: "relating to the Bible", vn: "Thuộc về kinh thánh", syn: "scriptural, holy", ipa: "/ˈbɪb.lɪ.kəl/" },
+        { w: "funerals", lvl: "b1", en: "ceremonies for the dead", vn: "Đám tang", syn: "burials, obsequies", ipa: "/ˈfjuː.nər.əlz/" },
+        { w: "scent", lvl: "b1", en: "pleasant smell", vn: "Mùi hương", syn: "fragrance, aroma", ipa: "/sent/" },
+        { w: "impress", lvl: "b2", en: "to make someone admire you", vn: "Gây ấn tượng", syn: "amaze, dazzle", ipa: "/ɪmˈpres/" },
+        { w: "purchase", lvl: "b1", en: "to buy", vn: "Mua", syn: "acquire, obtain", ipa: "/ˈpɜː.tʃəs/" },
+        { w: "plate", lvl: "b1", en: "flat dish", vn: "Cái đĩa", syn: "dish, platter", ipa: "/pleɪt/" },
+        { w: "cure", lvl: "b2", en: "to heal or relieve", vn: "Chữa trị", syn: "heal, remedy", ipa: "/kjʊər/" },
+        { w: "ailments", lvl: "c1", en: "minor illnesses", vn: "Bệnh tật", syn: "illnesses, complaints", ipa: "/ˈeɪl.mənts/" },
+        { w: "indigestion", lvl: "b1", en: "difficulty digesting food", vn: "Sự khó tiêu", syn: "dyspepsia, upset stomach", ipa: "/ˌɪn.daɪˈdʒes.tʃən/" },
+        { w: "desire", lvl: "b1", en: "to want strongly", vn: "Mong muốn", syn: "want, crave", ipa: "/dɪˈzaɪər/" },
+        { w: "merchants", lvl: "b2", en: "traders", vn: "Thương gia", syn: "dealers, traders", ipa: "/ˈmɜː.tʃənts/" },
+        { w: "rivals", lvl: "b2", en: "competitors", vn: "Đối thủ", syn: "competitors, adversaries", ipa: "/ˈraɪ.vəlz/" },
+        { w: "camels", lvl: "b1", en: "desert animals with humps", vn: "Lạc đà", syn: "dromedaries", ipa: "/ˈkæm.əlz/" },
+        { w: "fragrant", lvl: "b1", en: "having a pleasant smell", vn: "Thơm", syn: "aromatic, perfumed", ipa: "/ˈfreɪ.ɡrənt/" },
+        { w: "bible", lvl: "b1", en: "the holy book of Christianity", vn: "Kinh Thánh", syn: "Holy Scripture", ipa: "/ˈbaɪ.bəl/" },
+        { w: "token", lvl: "b2", en: "a sign or symbol", vn: "Biểu tượng, dấu hiệu", syn: "symbol, sign", ipa: "/ˈtəʊ.kən/" },
+        { w: "mourners", lvl: "b2", en: "people who attend a funeral", vn: "Người đưa tang", syn: "grievers, pallbearers", ipa: "/ˈmɔː.nəz/" },
+        { w: "banquet", lvl: "b2", en: "a large formal meal", vn: "Tiệc lớn", syn: "feast, feast", ipa: "/ˈbæŋ.kwɪt/" },
+        { w: "host", lvl: "b1", en: "a person who receives or entertains guests", vn: "Chủ nhà", syn: "entertainer, emcee", ipa: "/həʊst/" },
+        { w: "offer", lvl: "b1", en: "to present or propose", vn: "Đề nghị, cho", syn: "propose, give", ipa: "/ˈɒf.ər/" },
+        { w: "piled", lvl: "b1", en: "stacked or heaped", vn: "Chất đống", syn: "heaped, stacked", ipa: "/paɪld/" },
+        { w: "elite", lvl: "b2", en: "the most powerful or rich group", vn: "Tầng lớp thượng lưu", syn: "aristocracy, upper class", ipa: "/iˈliːt/" },
+        { w: "virtual", lvl: "b2", en: "almost or nearly", vn: "Gần như, thực tế", syn: "practical, effective", ipa: "/ˈvɜː.tʃu.əl/" },
+        { w: "monopoly", lvl: "b2", en: "exclusive control of a trade", vn: "Độc quyền", syn: "exclusive control", ipa: "/məˈnɒp.əl.i/" },
+        { w: "exorbitantly", lvl: "c1", en: "extremely expensive", vn: "Quá đắt, cắt cổ", syn: "excessively, outrageously", ipa: "/ɪɡˈzɔː.bɪ.tənt.li/" },
+        { w: "spurred", lvl: "b2", en: "stimulated or encouraged", vn: "Thúc đẩy", syn: "stimulated, incited", ipa: "/spɜːd/" },
+        { w: "route", lvl: "b1", en: "a way or course", vn: "Tuyến đường", syn: "path, course", ipa: "/ruːt/" },
+        { w: "eager", lvl: "b1", en: "keen or enthusiastic", vn: "Háo hức", syn: "keen, enthusiastic", ipa: "/ˈiː.ɡər/" },
+        { w: "cultivation", lvl: "b2", en: "the act of growing crops", vn: "Sự trồng trọt", syn: "farming, growing", ipa: "/ˌkʌl.tɪˈveɪ.ʃən/" },
+        { w: "pliable", lvl: "c1", en: "easily bent or flexible", vn: "Dễ uốn, mềm dẻo", syn: "flexible, supple", ipa: "/ˈplaɪ.ə.bəl/" },
+        { w: "peeling", lvl: "b2", en: "removing the outer layer", vn: "Sự bóc vỏ", syn: "stripping, paring", ipa: "/ˈpiː.lɪŋ/" },
+        { w: "displacing", lvl: "b2", en: "replacing or moving out", vn: "Thay thế, hất cẳng", syn: "replacing, supplanting", ipa: "/dɪsˈpleɪ.sɪŋ/" },
+        { w: "occupied", lvl: "b2", en: "took control of", vn: "Chiếm đóng", syn: "seized, took over", ipa: "/ˈɒk.jʊ.paɪd/" },
+        { w: "lucrative", lvl: "c1", en: "profitable", vn: "Sinh lợi, béo bở", syn: "profitable, gainful", ipa: "/ˈluː.krə.tɪv/" },
+        { w: "inhabitants", lvl: "b2", en: "people living in a place", vn: "Cư dân", syn: "residents, dwellers", ipa: "/ɪnˈhæb.ɪ.tənts/" },
+        { w: "appetite", lvl: "b2", en: "strong desire or craving", vn: "Sự thèm muốn", syn: "craving, desire", ipa: "/ˈæp.ɪ.taɪt/" },
+        { w: "alter", lvl: "b2", en: "to change", vn: "Thay đổi", syn: "modify, change", ipa: "/ˈɔːl.tər/" },
+        { w: "exhausted", lvl: "b2", en: "used up completely", vn: "Cạn kiệt", syn: "depleted, drained", ipa: "/ɪɡˈzɔː.stɪd/" },
+        { w: "stripping", lvl: "b2", en: "removing (a covering)", vn: "Sự lột bỏ", syn: "removing, peeling", ipa: "/ˈstrɪp.ɪŋ/" },
+        { w: "supplement", lvl: "b2", en: "to add to", vn: "Bổ sung", syn: "augment, add to", ipa: "/ˈsʌp.lɪ.ment/" },
+        { w: "diminishing", lvl: "b2", en: "becoming smaller or less", vn: "Đang giảm bớt", syn: "decreasing, reducing", ipa: "/dɪˈmɪn.ɪ.ʃɪŋ/" },
+        { w: "superseded", lvl: "c1", en: "replaced by something newer", vn: "Bị thay thế", syn: "replaced, supplanted", ipa: "/ˌsuː.pəˈsiː.dɪd/" },
+        { w: "primary", lvl: "b1", en: "main, most important", vn: "Chính, chủ yếu", syn: "main, principal", ipa: "/ˈpraɪ.mər.i/" },
+        { w: "additive", lvl: "b2", en: "substance added to improve something", vn: "Chất phụ gia", syn: "supplement, extra", ipa: "/ˈæd.ə.tɪv/" },
+        { w: "consumption", lvl: "b2", en: "use of goods or resources", vn: "Sự tiêu dùng", syn: "use, utilization", ipa: "/kənˈsʌmp.ʃən/" },
+        { w: "demand", lvl: "b1", en: "desire for a product", vn: "Nhu cầu", syn: "request, need", ipa: "/dɪˈmɑːnd/" },
+        { w: "guarded", lvl: "b2", en: "protected or kept secret", vn: "Bảo vệ, giữ gìn", syn: "protected, shielded", ipa: "/ˈɡɑː.dɪd/" },
+        { w: "sailed", lvl: "b1", en: "travelled by boat", vn: "Đi thuyền, di chuyển bằng đường biển", syn: "voyaged, cruised", ipa: "/seɪld/" },
+        { w: "peel", lvl: "b1", en: "to remove the outer skin", vn: "Bóc vỏ, gọt vỏ", syn: "pare, skin", ipa: "/piːl/" },
+        { w: "shoots", lvl: "b1", en: "new growth on a plant", vn: "Chồi non", syn: "sprouts, offshoots", ipa: "/ʃuːts/" },
+        { w: "plant", lvl: "b1", en: "a living organism that grows", vn: "Cây", syn: "flora, vegetation", ipa: "/plɑːnt/" },
+        { w: "fort", lvl: "b1", en: "a military building for defense", vn: "Pháo đài", syn: "stronghold, fortress", ipa: "/fɔːt/" },
+        { w: "generate", lvl: "b2", en: "to produce or create", vn: "Tạo ra, sinh ra", syn: "produce, yield", ipa: "/ˈdʒen.ə.reɪt/" },
+        { w: "allied", lvl: "b2", en: "joined together for a purpose", vn: "Liên minh, liên kết", syn: "united, combined", ipa: "/ˈæl.aɪd/" },
+        { w: "overran", lvl: "b2", en: "invaded or overwhelmed", vn: "Tràn ngập, chiếm lĩnh", syn: "invaded, stormed", ipa: "/ˌəʊ.vəˈræn/" },
+        { w: "permanently", lvl: "b2", en: "in a way that lasts forever", vn: "Vĩnh viễn", syn: "forever, enduringly", ipa: "/ˈpɜː.mə.nənt.li/" },
+        { w: "expelled", lvl: "b2", en: "forced to leave", vn: "Trục xuất", syn: "ejected, banished", ipa: "/ɪkˈspeld/" },
+        { w: "eventually", lvl: "b1", en: "finally, in the end", vn: "Cuối cùng", syn: "finally, ultimately", ipa: "/ɪˈven.tʃu.ə.li/" },
+        // Từ mới bổ sung lần này (ingredient, anoint, indicate, disposal, enslave)
+        { w: "ingredient", lvl: "b2", en: "a substance that is part of a mixture", vn: "Thành phần", syn: "component, element", ipa: "/ɪnˈɡriː.di.ənt/" },
+        { w: "anoint", lvl: "c1", en: "to put oil on someone as part of a religious ceremony", vn: "Xức dầu", syn: "bless, consecrate", ipa: "/əˈnɔɪnt/" },
+        { w: "indicate", lvl: "b2", en: "to show or suggest", vn: "Chỉ ra, cho thấy", syn: "show, signify", ipa: "/ˈɪn.dɪ.keɪt/" },
+        { w: "disposal", lvl: "b2", en: "the power or right to use something", vn: "Quyền sở hữu, quyền sử dụng", syn: "control, command", ipa: "/dɪˈspəʊ.zəl/" },
+        { w: "enslave", lvl: "c1", en: "to make someone a slave", vn: "Bắt làm nô lệ", syn: "subjugate, oppress", ipa: "/ɪnˈsleɪv/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
